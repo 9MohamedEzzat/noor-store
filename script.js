@@ -72,7 +72,7 @@ function grid(){var t=T();var l=P.filter(function(p){return filter=='all'||p.c==
  reveal()}
 function reveal(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});document.querySelectorAll('.card:not(.in)').forEach(function(c,k){c.style.transitionDelay=(k%4*80)+'ms';io.observe(c)})}
 function wc(){var n=Object.keys(wish).length;$('wc').textContent=n||'';var c=cart.reduce(function(a,x){return a+x.q},0);$('cc').textContent=c||''}
-function renderCart(){var t=T(),s=0;$('cartB').innerHTML=cart.length?cart.map(function(x,k){var p=P[x.i];s+=p.p*x.q;return '<div class="ci"><img src="'+U(p.a,200)+'" alt=""><div><b>'+p.n[lang=='ar'?0:1]+'</b><small>'+t.size+': '+x.z+' · x'+x.q+'</small><button class="rm" data-rm="'+k+'">'+t.rm+'</button></div><b>'+price(p.p*x.q)+'</b></div>'}).join(''):'<div class="empty">'+t.empty+'</div>';$('tot').textContent=price(s)}
+function renderCart(){var t=T(),s=0;$('cartB').innerHTML=cart.length?cart.map(function(x,k){var p=P[x.i];s+=p.p*x.q;return '<div class="ci"><img src="'+U(p.a,200)+'" alt=""><div><b>'+p.n[lang=='ar'?0:1]+'</b><small>'+t.size+': '+x.z+(x.c!==undefined?' · <i class="dot" style="background:'+P[x.i].col[x.c]+'"></i>':'')+' · x'+x.q+'</small><button class="rm" data-rm="'+k+'">'+t.rm+'</button></div><b>'+price(p.p*x.q)+'</b></div>'}).join(''):'<div class="empty">'+t.empty+'</div>';$('tot').textContent=price(s)}
 function toast(m){var e=$('toast');e.textContent=m;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},1800)}
 function openCart(o){$('cart').classList.toggle('open',o);$('ov').classList.toggle('show',o)}
 document.addEventListener('click',function(e){var b=e.target.closest('button,a');if(!b)return;
@@ -88,3 +88,40 @@ document.addEventListener('click',function(e){var b=e.target.closest('button,a')
 $('ov').addEventListener('click',function(){openCart(false)});
 document.addEventListener('mouseover',function(e){var a=e.target.closest('.nav a');if(a){showMega(+a.dataset.m)}else if(!e.target.closest('#mega')){hideMega()}});
 st();build();
+
+/* ===== Product detail pages: hash routes #/p/<index> ===== */
+var G=[['trench','trench2','cap','lj'],['lj','cap','trench','over'],['over','over2','trench2','lj'],['tee','stripe','sweat','varsity'],['varsity','sweat','tee','stripe'],['sweat','varsity','stripe','tee'],['dunk','shoe2','dunk2','flat'],['abaya','skirt','trench2','over2']];
+var CN={'#c8b79a':['بيج','Beige'],'#222':['أسود','Black'],'#111':['أسود','Black'],'#6b705c':['زيتي','Olive'],'#4a3228':['بني غامق','Dark brown'],'#8b5e3c':['بني','Brown'],'#fff':['أبيض','White'],'#555':['رمادي','Grey'],'#1a1a1a':['أسود','Black'],'#3b2a20':['بني غامق','Dark brown'],'#e8e4dc':['كريمي','Cream'],'#b9b5d6':['لافندر','Lavender'],'#2f3b3a':['أخضر غامق','Deep green']};
+var DS={w:{a:['قطعة أنيقة بقصّة نظيفة تناسب اليوم كله، من الشغل للخروجة. تتنسق بسهولة مع أي لبس في الدولاب.','An elegant piece with a clean cut that works all day, from work to evenings out. Pairs easily with anything in your wardrobe.'],f:[['الخامة','Fabric','قطن ثقيل 70% · بوليستر 30%','70% heavy cotton · 30% polyester'],['البطانة','Lining','فيسكوز ناعم','Soft viscose'],['القصّة','Fit','مريحة قليلاً واسعة','Relaxed fit'],['العناية','Care','غسيل جاف أو غسيل لطيف على 30°','Dry clean or gentle wash at 30°']]},
+m:{a:['قطعة يومية بقصّة عصرية وخامة ثقيلة تتحمل الاستعمال. مريحة وشكلها نضيف.','An everyday piece with a modern cut and a sturdy fabric. Comfortable and clean looking.'],f:[['الخامة','Fabric','قطن 100% بوزن 280 جم','100% cotton, 280 gsm'],['القصّة','Fit','أوفرسايز','Oversized'],['الطباعة','Print','طباعة ثابتة لا تبهت','Durable print that does not fade'],['العناية','Care','غسيل على 30° · لا تستخدم مبيض','Wash at 30° · do not bleach']]},
+s:{a:['حذاء بنعل مريح وتصميم هاي توب كلاسيكي. يمشي مع الجينز والبنطلون الرياضي.','A comfortable-sole high-top in a classic design. Works with jeans and joggers.'],f:[['الخارجي','Upper','جلد صناعي عالي الجودة','High-quality synthetic leather'],['النعل','Sole','مطاط مضاد للانزلاق','Non-slip rubber'],['الإغلاق','Closure','رباط','Lace-up'],['العناية','Care','امسحه بقطعة قماش مبللة','Wipe with a damp cloth']]}};
+function dsOf(p){return p.c=='s'?DS.s:(p.c=='m'?DS.m:DS.w)}
+var pcur=-1,pz=null,pc=0,pg=0;
+function route(){var m=location.hash.match(/^#\/p\/(\d+)/);var b=document.body;
+ if(m&&P[+m[1]]){var i=+m[1];if(i!=pcur){pcur=i;pz=null;pc=(sel[i]||{c:0}).c;pg=0}b.classList.add('pdpmode');pdp();if(!window._pk){window.scrollTo(0,0)}window._pk=1;document.title=P[i].n[lang=='ar'?0:1]+' · NOUR'}
+ else{b.classList.remove('pdpmode');pcur=-1;window._pk=0;document.title='NOUR';if(location.hash=='#shop'||location.hash=='#cats'){var e=$(location.hash.slice(1));if(e)setTimeout(function(){e.scrollIntoView()},30)}}}
+function pdp(){var t=T(),L=lang=='ar'?0:1,p=P[pcur],d=dsOf(p),g=G[pcur],en=L;
+ var tx=L?{back:'← Back to shop',col:'Color',size:'Size',pick:'Select a size',desc:'Description',det:'Details',rel:'You may also like',zoom:'Hover or tap to zoom',inc:'Free shipping over EGP 1500 · Free returns within 14 days',sku:'Item code'}:{back:'→ الرجوع للمتجر',col:'اللون',size:'المقاس',pick:'اختار المقاس',desc:'الوصف',det:'التفاصيل',rel:'ممكن يعجبك كمان',zoom:'مرر أو اضغط للتكبير',inc:'شحن مجاني فوق 1500 جنيه · إرجاع مجاني خلال 14 يوم',sku:'كود المنتج'};
+ var rel=P.map(function(x,k){return k}).filter(function(k){return k!=pcur}).sort(function(a,b){return (P[b].c==p.c)-(P[a].c==p.c)}).slice(0,4);
+ $('pdp').innerHTML='<div class="pd-wrap"><a class="pd-back" href="#shop">'+tx.back+'</a><div class="pd">'+
+ '<div class="pd-gal"><div class="pd-thumbs">'+g.map(function(k,j){return '<button class="'+(j==pg?'on':'')+'" data-pg="'+j+'"><img alt="" src="'+U(k,160)+'"></button>'}).join('')+'</div>'+
+ '<div class="pd-main" id="pdMain">'+(p.t?'<span class="tag '+p.t+'">'+t.tags[p.t]+'</span>':'')+'<img id="pdImg" alt="" src="'+U(g[pg],1400)+'"><small>'+tx.zoom+'</small></div></div>'+
+ '<div class="pd-info"><p class="pcat">'+p.cn[L]+'</p><h1>'+p.n[L]+'</h1><div class="price big">'+price(p.p)+(p.o?'<s>'+price(p.o)+'</s><span class="off">-'+Math.round((1-p.p/p.o)*100)+'%</span>':'')+'</div>'+
+ '<div class="pd-l">'+tx.col+': <b>'+(CN[p.col[pc]]||['',''])[L]+'</b></div><div class="sw lg">'+p.col.map(function(c,j){return '<button style="background:'+c+'" class="'+(j==pc?'on':'')+'" data-pc="'+j+'" aria-label="color"></button>'}).join('')+'</div>'+
+ '<div class="pd-l">'+tx.size+(pz?': <b>'+pz+'</b>':'')+'</div><div class="sizes" id="pdSizes">'+p.sz.map(function(z){return '<button class="'+(z==pz?'on':'')+'" data-pz="'+z+'">'+z+'</button>'}).join('')+'</div>'+
+ '<button class="btn dark full" id="pdAdd">'+t.add+'</button><div class="pd-note">'+tx.inc+'</div>'+
+ '<div class="pd-sec"><h3>'+tx.desc+'</h3><p>'+d.a[L]+'</p></div>'+
+ '<div class="pd-sec"><h3>'+tx.det+'</h3><dl>'+d.f.map(function(r){return '<div><dt>'+r[L]+'</dt><dd>'+r[2+L]+'</dd></div>'}).join('')+'<div><dt>'+tx.sku+'</dt><dd>NR-'+(1000+pcur*7)+'</dd></div></dl></div></div></div>'+
+ '<h2 class="pd-rt">'+tx.rel+'</h2><div class="grid pd-rel">'+rel.map(function(k){var q=P[k];return '<article class="card in" data-i="'+k+'"><div class="pimg"><img alt="" src="'+U(q.a,640)+'">'+(q.b!=q.a?'<img alt="" src="'+U(q.b,640)+'">':'')+'</div><div class="pinfo"><div class="pname">'+q.n[L]+'</div><div class="pcat">'+q.cn[L]+'</div><div class="price">'+price(q.p)+'</div></div></article>'}).join('')+'</div></div>'}
+var _b=build;build=function(){_b();route()};
+window.addEventListener('hashchange',route);
+document.addEventListener('click',function(e){var b=e.target.closest('button,a,.card');if(!b)return;
+ if(b.classList.contains('card')&&!e.target.closest('button')){location.hash='#/p/'+b.dataset.i;return}
+ if(b.dataset.pg!==undefined){pg=+b.dataset.pg;pdp();return}
+ if(b.dataset.pc!==undefined){pc=+b.dataset.pc;sel[pcur]={c:pc};pdp();return}
+ if(b.dataset.pz!==undefined){pz=b.dataset.pz;pdp();return}
+ if(b.id=='pdAdd'){if(!pz){var s=$('pdSizes');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');toast(lang=='ar'?'اختار المقاس الأول':'Select a size first');return}
+  var f=cart.find(function(x){return x.i==pcur&&x.z==pz&&x.c===pc});if(f)f.q++;else cart.push({i:pcur,z:pz,c:pc,q:1});wc();renderCart();toast(T().added);openCart(true);return}
+ if(b.id=='pdMain'||e.target.closest('#pdMain')){$('pdMain').classList.toggle('zoom')}});
+document.addEventListener('mousemove',function(e){var m=e.target.closest('#pdMain');if(!m)return;var r=m.getBoundingClientRect(),im=$('pdImg');im.style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%'});
+route();
