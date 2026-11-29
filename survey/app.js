@@ -81,8 +81,8 @@ $('#gpsChip').onclick=()=>{startGPS()};
 
 /* ---------- map ---------- */
 let map,baseLayer,meMarker,meCircle,ptLayer;
-const bases={osm:()=>L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:20,maxNativeZoom:20,attribution:'© OpenStreetMap © CARTO'}),
- sat:()=>L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:19,attribution:'Esri World Imagery'}),
+const bases={osm:()=>L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,maxNativeZoom:19,detectRetina:true,attribution:'© OpenStreetMap'}),
+ sat:()=>L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19,attribution:'Esri World Imagery'}),
  none:()=>L.layerGroup()};
 function initMap(){
  if(typeof L==='undefined'){$('#map').innerHTML='<div class="empty">Map library not loaded (offline). Points and tools still work.</div>';return}
