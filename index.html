@@ -1,23 +1,47 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NOUR | متجر أزياء</title>
+<title>NOUR — Fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
-<div class="promo" id="promo">لفترة محدودة: خصومات حتى 20% لمدة 3 أيام فقط</div>
-<header>
-<button class="ic" onclick="toggleLang()" id="lb">EN</button>
-<a class="logo" href="#">NOUR</a>
-<div><button class="ic" id="wb">♡<b id="wc">0</b></button><button class="ic" onclick="cart.classList.toggle('open')">🛒<b id="cc">0</b></button></div>
+<div class="promo"><div class="promo-track" id="promo"></div></div>
+<header class="hdr" id="hdr">
+ <div class="hdr-in">
+  <button class="ic burger" id="burger" aria-label="menu"><span></span><span></span></button>
+  <a class="logo" href="#">NOUR</a>
+  <nav class="nav" id="nav"></nav>
+  <div class="tools">
+   <button class="ic" id="lang">EN</button>
+   <button class="ic" id="wishBtn" aria-label="wishlist"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6c-2.3 4.4-9.3 9-9.3 9z"/></svg><i id="wc">0</i></button>
+   <button class="ic" id="cartBtn" aria-label="cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg><i id="cc">0</i></button>
+  </div>
+ </div>
+ <div class="mega" id="mega"></div>
 </header>
-<section class="hero"><a class="btn" href="#best" id="heroBtn">أناقة متكاملة</a></section>
-<h2 id="t1">تشكيلة الموسم</h2>
-<div class="grid">
-<a class="cat" style="background:#e0b84a" id="c1">تشكيلة الصيف</a>
-<a class="cat" style="background:#3b5b8c" id="c2">دنيم 2026</a>
-<a class="cat" style="background:#6b3f5a" id="c3">قفاطين رمضان</a>
-<a class="cat" style="background:#2f6b57" id="c4">عبايات الحج</a>
-</div>
-<h2 id="best">الأكثر مبيعاً</h2>
-<div class="grid" id="products"></div>
-<footer id="ft">© 2026 NOUR. جميع الحقوق محفوظة</footer>
-<aside class="side" id="cart"><h3 id="ct">السلة</h3><div id="items"></div><p style="margin-top:14px;font-weight:700"><span id="tl">الإجمالي</span>: <span id="total">0</span> EGP</p><button class="btn" style="background:#111;color:#fff;width:100%;margin-top:12px" id="co">إتمام الطلب</button></aside>
+<div class="drawer-menu" id="mobMenu"></div>
+
+<section class="hero">
+ <div class="hero-img" id="heroImg"></div>
+ <div class="hero-txt"><p class="eyebrow" id="hEy"></p><h1 id="hT"></h1><div class="hero-btns"><a class="btn light" href="#shop" id="hB1"></a><a class="btn ghost" href="#cats" id="hB2"></a></div></div>
+ <div class="scroll-cue"></div>
+</section>
+
+<section class="strip" id="strip"></section>
+
+<section class="sec" id="cats"><div class="sec-h"><h2 id="catT"></h2></div><div class="cats" id="catGrid"></div></section>
+
+<section class="sec" id="shop"><div class="sec-h"><h2 id="shopT"></h2>
+<div class="filters" id="filters"></div></div><div class="grid" id="grid"></div></section>
+
+<section class="split" id="split"><div class="split-img" id="splitImg"></div><div class="split-txt"><p class="eyebrow" id="sEy"></p><h2 id="sT"></h2><p id="sP"></p><a class="btn dark" href="#shop" id="sB"></a></div></section>
+
+<section class="perks" id="perks"></section>
+
+<section class="news"><h3 id="nT"></h3><p id="nP"></p><form onsubmit="return false"><input id="nI" type="email"><button class="btn dark" id="nB"></button></form></section>
+
+<footer class="ftr" id="ftr"></footer>
+
+<div class="overlay" id="ov"></div>
+<aside class="cart" id="cart"><div class="cart-h"><b id="cartT"></b><button class="ic" id="cartX">✕</button></div><div class="cart-b" id="cartB"></div><div class="cart-f"><div class="tot"><span id="totL"></span><b id="tot">0</b></div><button class="btn dark full" id="chk"></button></div></aside>
+<div class="toast" id="toast"></div>
 <script src="script.js"></script></body></html>
