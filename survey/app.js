@@ -206,7 +206,7 @@ function buildTools(){const o=ptOpts();
  $('#cL').onclick=()=>{const E=parseFloat($('#cE').value),N=parseFloat($('#cN').value);if(!isFinite(E)||!isFinite(N))return;const z=S.zone||36,g=fromUTM(E,N,z,false);$('#cR').textContent=`UTM ${z}N\n${f2(g.lat,8)}, ${f2(g.lon,8)}`};
  $('#aGo').onclick=()=>{const P_=S.pts;if(P_.length<3){$('#aR').textContent=T('needPts');return}let a=0,pm=0;for(let i=0;i<P_.length;i++){const p=P_[i],q=P_[(i+1)%P_.length];a+=p.E*q.N-q.E*p.N;pm+=Math.hypot(q.E-p.E,q.N-p.N)}a=Math.abs(a)/2;
   const fed=a/4200.833,f=Math.floor(fed),qr=(fed-f)*24,q=Math.floor(qr),sh=(qr-q)*24;
-  $('#aR').textContent=`${f2(a,2)} ${T('m2')}\n${f2(a/10000,4)} ${T('ha')}\n${f} ${T('fed')} ${q} قيراط ${f2(sh,1)} سهم\n${T('per')}  ${f2(pm,2)} m`};
+  $('#aR').textContent=`${f2(a,2)} ${T('m2')}\n${f2(a/10000,4)} ${T('ha')}\n${f} ${T('fed')} ${q} ${S.lang=='ar'?'قيراط':'qirat'} ${f2(sh,1)} ${S.lang=='ar'?'سهم':'sahm'}\n${T('per')}  ${f2(pm,2)} m`};
  $('#lA').onclick=()=>{const r=parseFloat($('#lR').value);if(!isFinite(r))return;S.lv=S.lv||[];if(!S.lv.length&&$('#lT').value!='BS'){toast(T('lvFirst'));return}S.lv.push({t:$('#lT').value,r});$('#lR').value='';save();lvRender()};
  $('#lC').onclick=()=>{S.lv=[];save();lvRender()};
  ['lS','lE'].forEach(i=>$('#'+i).oninput=lvRender);lvRender()}
