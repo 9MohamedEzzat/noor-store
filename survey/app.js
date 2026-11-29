@@ -81,12 +81,12 @@ $('#gpsChip').onclick=()=>{startGPS()};
 
 /* ---------- map ---------- */
 let map,baseLayer,meMarker,meCircle,ptLayer;
-const bases={osm:()=>L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}),
- sat:()=>L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'}),
+const bases={osm:()=>L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:20,maxNativeZoom:20,attribution:'© OpenStreetMap © CARTO'}),
+ sat:()=>L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:19,attribution:'Esri World Imagery'}),
  none:()=>L.layerGroup()};
 function initMap(){
  if(typeof L==='undefined'){$('#map').innerHTML='<div class="empty">Map library not loaded (offline). Points and tools still work.</div>';return}
- map=L.map('map',{zoomControl:false,attributionControl:true,preferCanvas:true}).setView([30.0444,31.2357],6);
+ map=L.map('map',{zoomControl:false,attributionControl:true,preferCanvas:true,zoomSnap:1,maxZoom:20}).setView([30.0444,31.2357],6);
  map.attributionControl.setPrefix(false);
  setBase();ptLayer=L.layerGroup().addTo(map);drawPts();
 }
@@ -222,7 +222,7 @@ function renderSet(){const a=D[S.lang];
  <div class="f"><label>${T('lang')}</label><div class="seg"><button data-lg="ar" class="${S.lang=='ar'?'on':''}">العربية</button><button data-lg="en" class="${S.lang=='en'?'on':''}">English</button></div></div>
  <div class="f"><label>${T('proj')}</label><input id="sP" value="${esc(S.proj)}"></div>
  <div class="two"><div class="f"><label>${T('zone')}</label><select id="sZ"><option value="">${T('auto')}</option>${[34,35,36,37].map(z=>`<option ${S.zone==z?'selected':''}>${z}</option>`).join('')}</select></div>
- <div class="f"><label>${T('basemap')}</label><select id="sB">${[['osm','OpenStreetMap'],['sat','Satellite'],['none','—']].map(b=>`<option value="${b[0]}" ${S.base==b[0]?'selected':''}>${b[1]}</option>`).join('')}</select></div></div>
+ <div class="f"><label>${T('basemap')}</label><select id="sB">${[['osm','Streets (CARTO / OSM)'],['sat','Satellite'],['none','—']].map(b=>`<option value="${b[0]}" ${S.base==b[0]?'selected':''}>${b[1]}</option>`).join('')}</select></div></div>
  <div class="f"><label><input type="checkbox" id="sL" ${S.line?'checked':''}> ${T('line')}</label></div>
  </div></div>
  <div class="info"><div><h4>${T('acc')}</h4><table>${a.accT.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div>
