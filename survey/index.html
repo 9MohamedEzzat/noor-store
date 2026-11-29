@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#14171a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Survey Field</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="top">
+  <div class="proj"><b id="projName">Project 1</b><span id="projSub"></span></div>
+  <button id="gpsChip" class="chip off"><i class="dot"></i><span id="chipTxt">GPS</span></button>
+  <button id="langBtn" class="ghost">EN</button>
+</header>
+
+<main>
+  <section id="s-map" class="screen on">
+    <div id="map"></div>
+    <div class="mapbtns">
+      <button id="bLoc" aria-label="loc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+      <button id="bFit" aria-label="fit"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button id="bBase" aria-label="base"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5zM3 13l9 5 9-5"/></svg></button>
+    </div>
+    <div class="sheet" id="sheet">
+      <div class="grid4 mono">
+        <div><label data-i="n">N</label><b id="rN">—</b></div>
+        <div><label data-i="e">E</label><b id="rE">—</b></div>
+        <div><label data-i="h">Elev</label><b id="rH">—</b></div>
+        <div><label data-i="hacc">±H</label><b id="rA">—</b></div>
+      </div>
+      <div class="sub mono" id="rLL">—</div>
+      <button id="measureBtn" class="primary" data-i="measure">Measure</button>
+    </div>
+  </section>
+
+  <section id="s-pts" class="screen">
+    <div class="bar"><b data-i="points">Points</b><span id="ptCount" class="mono dim"></span>
+      <span class="sp"></span>
+      <button class="ghost" id="addManual" data-i="add">Add</button>
+      <button class="ghost" id="impBtn" data-i="import">Import</button>
+      <button class="ghost" id="expBtn" data-i="export">Export</button>
+    </div>
+    <div id="ptList" class="list"></div>
+    <input type="file" id="impFile" accept=".csv,.txt" hidden>
+  </section>
+
+  <section id="s-stk" class="screen">
+    <div class="bar"><b data-i="stake">Stakeout</b><span class="sp"></span>
+      <select id="stkSel"></select></div>
+    <div id="stkBody"></div>
+  </section>
+
+  <section id="s-tools" class="screen">
+    <div class="acc" id="tools"></div>
+  </section>
+
+  <section id="s-set" class="screen">
+    <div id="settings"></div>
+  </section>
+</main>
+
+<nav id="tabs">
+  <button data-t="map" class="on"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span data-i="tMap">Map</span></button>
+  <button data-t="pts"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="6" cy="17" r="1.6"/><path d="M11 7h9M11 12h9M11 17h9"/></svg><span data-i="tPts">Points</span></button>
+  <button data-t="stk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span data-i="tStk">Stakeout</span></button>
+  <button data-t="tools"><svg viewBox="0 0 24 24"><path d="M4 18 18 4l2 2L6 20H4v-2zM13 9l2 2M9 13l2 2"/></svg><span data-i="tTools">Tools</span></button>
+  <button data-t="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span data-i="tSet">Settings</span></button>
+</nav>
+
+<div id="modal" class="modal"><div class="box" id="modalBox"></div></div>
+<div id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
