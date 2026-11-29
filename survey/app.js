@@ -13,7 +13,7 @@ ar:{n:'شمال N',e:'شرق E',h:'منسوب',hacc:'دقة ±',measure:'رصد 
  accP:['التطبيق ده بياخد موقعه من GPS/GNSS التليفون. مناسب للاستكشاف والحصر التقريبي والتوقيع التقريبي، مش بديل للتوتال ستيشن أو RTK في الأعمال الدقيقة أو التسجيل الرسمي.','الدقة اللي بتظهر في التطبيق هي تقدير التليفون نفسه، مش ضمان. الأبنية العالية والأشجار والتعكيس بيخرّبوا القراءة.','المنسوب من الهاتف مرتفع على الإهليلج مش منسوب فعلي (Orthometric). متستخدمهوش في الميزانية.','المسافات والمساحات محسوبة على مستوى UTM على نطاق WGS84 بدون معامل مقياس الأرض. كويسة للمساحات الصغيرة والمتوسطة.','الإحداثيات WGS84. الشبكة المصرية الرسمية (ETM / مصر 1907) محتاجة معاملات تحويل رسمية من هيئة المساحة، وهي مش مضمّنة هنا.','لو معاك جهاز RTK: ارصد بيه وبعدين استورد النقاط CSV هنا للحساب والرسم والتصدير. تقدر برضه تتصل بتصحيحات من شبكة مرجعية محلية حسب جهازك.'],
  tips:'للحصول على أفضل دقة من الهاتف',tipL:['في مكان مفتوح بعيد عن المباني','استنى دقيقة لحد ما الدقة تثبت','استخدم 30–60 قراءة','ثبّت الهاتف على عصا أو حامل'],
  install:'ثبّته على الشاشة الرئيسية من قائمة المشاركة في Safari ليعمل بدون إنترنت.',expTitle:'تصدير النقاط',impOk:'تم استيراد',impNo:'مفيش نقاط صالحة في الملف',
- gpsOff:'اضغط لتشغيل GPS',gpsDenied:'الإذن مرفوض. فعّل الموقع للمتصفح.',unit:'m',wait:'استنى',pt:'نقطة'},
+ gpsOff:'اضغط لتشغيل GPS',gpsDenied:'الإذن مرفوض. فعّل: الإعدادات > الخصوصية > خدمات الموقع > مواقع Safari، وبعدها حدّث الصفحة.',unit:'m',gpsStart:'تشغيل GPS',gpsUnavail:'الموقع غير متاح حاليًا، بحاول تاني…',gpsTimeout:'التحديد بطيء، بحاول تاني…',gpsInsecure:'الموقع بيشتغل بس على رابط https.',wait:'استنى',pt:'نقطة'},
 en:{n:'NORTHING',e:'EASTING',h:'ELEV',hacc:'±H',measure:'Measure',points:'Points',add:'Add',import:'Import',export:'Export',stake:'Stakeout',tMap:'Map',tPts:'Points',tStk:'Stakeout',tTools:'Tools',tSet:'Settings',
  nofix:'No position',acq:'Acquiring…',nopts:'No points yet. Measure one from the map or add manually.',name:'Name',code:'Code',samples:'Epochs',pole:'Instrument height above ground (m)',start:'Start',cancel:'Cancel',save:'Save',
  saved:'Point saved',del:'Delete',rename:'Rename',stakeThis:'Stake out this point',confirmDel:'Delete this point?',pickPt:'Pick a point to stake out',dist:'Distance',brg:'Bearing',dE:'ΔEasting',dN:'ΔNorthing',compass:'Enable compass',
@@ -26,7 +26,7 @@ en:{n:'NORTHING',e:'EASTING',h:'ELEV',hacc:'±H',measure:'Measure',points:'Point
  accP:['Positions come from the phone GNSS chip. Suitable for reconnaissance, rough inventory and approximate stakeout, not a substitute for a total station or RTK for precise or legal work.','The accuracy shown is the phone\'s own estimate, not a guarantee. Tall buildings, trees and multipath degrade it.','Phone elevation is height above the ellipsoid, not true orthometric height. Do not use it for levelling.','Distances and areas are computed on the UTM plane (WGS84) without a ground scale factor. Fine for small to medium sites.','Coordinates are WGS84. The official Egyptian grid (ETM / Egypt 1907) needs official transformation parameters from the Survey Authority, which are not included.','If you have an RTK receiver, measure with it, then import the points as CSV here for computation, plotting and export.'],
  tips:'Getting the best from a phone',tipL:['Open sky, away from buildings','Wait about a minute until accuracy settles','Use 30–60 epochs','Mount the phone on a pole or tripod'],
  install:'Add to Home Screen from Safari\'s share menu to use it offline.',expTitle:'Export points',impOk:'Imported',impNo:'No valid points in file',
- gpsOff:'Tap to start GPS',gpsDenied:'Permission denied. Enable location for the browser.',unit:'m',wait:'Wait',pt:'Point'}};
+ gpsOff:'Tap to start GPS',gpsDenied:'Permission denied. Enable: Settings > Privacy > Location Services > Safari Websites, then reload.',unit:'m',gpsStart:'Start GPS',gpsUnavail:'Location unavailable, retrying…',gpsTimeout:'Slow fix, retrying…',gpsInsecure:'Location needs an https link.',wait:'Wait',pt:'Point'}};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let S=Object.assign({pts:[],lang:'ar',zone:null,base:'osm',line:false,proj:'Project 1',seq:1},JSON.parse(localStorage.getItem('sv2')||'{}'));
 const save=()=>localStorage.setItem('sv2',JSON.stringify(S));
@@ -56,11 +56,16 @@ const cls=a=>a==null?'off':a<=5?'ok':a<=15?'mid':'bad';
 
 /* ---------- GPS ---------- */
 let fix=null,watchId=null,occ=null;
+let gpsMsg='';
 function startGPS(){
- if(!navigator.geolocation){toast('No geolocation');return}
  if(watchId!=null)return;
- setChip('acq');
- watchId=navigator.geolocation.watchPosition(onFix,e=>{setChip('err');toast(e.code==1?T('gpsDenied'):e.message);watchId=null},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+ if(!navigator.geolocation||!window.isSecureContext){gpsMsg='gpsInsecure';setChip('err');renderReadout();return}
+ gpsMsg='acq';setChip('acq');renderReadout();
+ watchId=navigator.geolocation.watchPosition(onFix,e=>{
+  navigator.geolocation.clearWatch(watchId);watchId=null;
+  if(e.code==1){gpsMsg='gpsDenied';setChip('err');renderReadout();return}
+  gpsMsg=e.code==2?'gpsUnavail':'gpsTimeout';setChip('acq');renderReadout();setTimeout(startGPS,e.code==3?300:3000)},
+  {enableHighAccuracy:true,maximumAge:0,timeout:30000});
 }
 function onFix(p){
  const c=p.coords;fix={lat:c.latitude,lon:c.longitude,h:c.altitude,acc:c.accuracy,hacc:c.altitudeAccuracy,spd:c.speed,t:p.timestamp};
@@ -68,38 +73,49 @@ function onFix(p){
  const u=toUTM(fix.lat,fix.lon);fix.E=u.E;fix.N=u.N;
  setChip('fix');renderReadout();updateMe();
  if(occ)occFeed();
- if(!fix.first){fix.first=1;if(!window._centered&&map){map.setView([fix.lat,fix.lon],18);window._centered=1}}
+ if(!fix.first){fix.first=1;if(!window._centered&&map){map.jumpTo({center:[fix.lon,fix.lat],zoom:18});window._centered=1}}
  if(S.stkOn)renderStk();
 }
-function setChip(m){const c=$('#gpsChip'),t=$('#chipTxt');c.className='chip '+(m=='fix'?cls(fix.acc):m=='acq'?'mid':'off');
+function setChip(m){const c=$('#gpsChip'),t=$('#chipTxt');c.className='chip '+(m=='fix'?cls(fix.acc):m=='acq'?'mid':m=='err'?'bad':'off');
  t.textContent=m=='fix'?`±${f2(fix.acc,1)} ${T('unit')}`:m=='acq'?T('acq'):m=='err'?'GPS ✕':'GPS'}
 function renderReadout(){
- if(!fix){['rN','rE','rH','rA'].forEach(i=>$('#'+i).textContent='—');$('#rLL').textContent=T('nofix');return}
+ if(!fix){['rN','rE','rH','rA'].forEach(i=>$('#'+i).textContent='—');$('#rLL').innerHTML=watchId==null&&gpsMsg!='acq'&&gpsMsg!='gpsUnavail'&&gpsMsg!='gpsTimeout'?`<button class="btn" id="gpsStart" style="padding:6px 12px">${T('gpsStart')}</button> <span style="color:var(--wn)">${gpsMsg?T(gpsMsg):''}</span>`:T(gpsMsg||'acq');return}
  $('#rN').textContent=f2(fix.N,2);$('#rE').textContent=f2(fix.E,2);$('#rH').textContent=fix.h!=null?f2(fix.h,1):'—';$('#rA').textContent=f2(fix.acc,1);
  $('#rLL').textContent=`${f2(fix.lat,7)}  ${f2(fix.lon,7)}  ·  UTM ${S.zone||zoneOf(fix.lon)}${fix.lat<0?'S':'N'}  ·  WGS84`}
 $('#gpsChip').onclick=()=>{startGPS()};
+document.addEventListener('click',e=>{if(e.target.id=='gpsStart')startGPS()});
+if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'geolocation'}).then(p=>{if(p.state=='granted')startGPS()}).catch(()=>{});
 
-/* ---------- map ---------- */
-let map,baseLayer,meMarker,meCircle,ptLayer;
-const bases={osm:()=>L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,maxNativeZoom:19,detectRetina:true,attribution:'© OpenStreetMap'}),
- sat:()=>L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19,attribution:'Esri World Imagery'}),
- none:()=>L.layerGroup()};
+/* ---------- map (MapLibre GL, vector: sharp at any DPR) ---------- */
+let map,meEl,meMk,ptMks=[];
+const STY={osm:'https://tiles.openfreemap.org/styles/liberty',
+ sat:{version:8,sources:{s:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Esri World Imagery'}},layers:[{id:'s',type:'raster',source:'s'}]},
+ none:{version:8,sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':'#0e1114'}}]}};
+const gj=f=>({type:'FeatureCollection',features:f});
+function circleGJ(){if(!fix)return gj([]);const r=fix.acc,la=fix.lat,c=[];for(let i=0;i<=48;i++){const t=i/48*2*Math.PI;c.push([fix.lon+r*Math.sin(t)/(111320*Math.cos(la*rd)),la+r*Math.cos(t)/111320])}return gj([{type:'Feature',geometry:{type:'Polygon',coordinates:[c]}}])}
+function lineGJ(){return gj(S.line&&S.pts.length>1?[{type:'Feature',geometry:{type:'LineString',coordinates:S.pts.map(p=>[p.lon,p.lat])}}]:[])}
 function initMap(){
- if(typeof L==='undefined'){$('#map').innerHTML='<div class="empty">Map library not loaded (offline). Points and tools still work.</div>';return}
- map=L.map('map',{zoomControl:false,attributionControl:true,preferCanvas:true,zoomSnap:1,maxZoom:20}).setView([30.0444,31.2357],6);
- map.attributionControl.setPrefix(false);
- setBase();ptLayer=L.layerGroup().addTo(map);drawPts();
+ if(typeof maplibregl==='undefined'){$('#map').innerHTML='<div class="empty">Map library not loaded (offline). Points and tools still work.</div>';return}
+ try{maplibregl.setRTLTextPlugin('https://unpkg.com/@mapbox/mapbox-gl-rtl-text@0.2.3/mapbox-gl-rtl-text.js',true)}catch(e){}
+ map=new maplibregl.Map({container:'map',style:STY[S.base],center:[31.2357,30.0444],zoom:5,maxZoom:22,attributionControl:{compact:true},fadeDuration:120,dragRotate:false,pitchWithRotate:false});
+ map.touchZoomRotate.disableRotation();
+ map.on('style.load',overlays);
+ new ResizeObserver(()=>map.resize()).observe($('#map'));
+ drawPts();
 }
-function setBase(){if(!map)return;if(baseLayer)map.removeLayer(baseLayer);baseLayer=bases[S.base]();baseLayer.addTo(map);$('#map').style.background=S.base=='none'?'#0e1114':''}
-function updateMe(){if(!map||!fix)return;const ll=[fix.lat,fix.lon];
- if(!meMarker){meCircle=L.circle(ll,{radius:fix.acc,color:'#3b82f6',weight:1,fillOpacity:.12}).addTo(map);meMarker=L.circleMarker(ll,{radius:7,color:'#fff',weight:2,fillColor:'#3b82f6',fillOpacity:1}).addTo(map)}
- else{meMarker.setLatLng(ll);meCircle.setLatLng(ll).setRadius(fix.acc)}
- if(window._follow)map.panTo(ll,{animate:true})}
-function drawPts(){if(!ptLayer)return;ptLayer.clearLayers();const ll=[];
- S.pts.forEach(p=>{ll.push([p.lat,p.lon]);L.circleMarker([p.lat,p.lon],{radius:5,color:'#14171a',weight:1.5,fillColor:'#f0b429',fillOpacity:1}).bindTooltip(p.name,{permanent:true,direction:'top',offset:[0,-4],className:'pt-lbl'}).addTo(ptLayer)});
- if(S.line&&ll.length>1)L.polyline(ll,{color:'#f0b429',weight:2,dashArray:'4 4'}).addTo(ptLayer)}
-$('#bLoc').onclick=function(){startGPS();window._follow=!window._follow;this.classList.toggle('on',window._follow);if(fix&&map)map.setView([fix.lat,fix.lon],Math.max(map.getZoom(),18))};
-$('#bFit').onclick=()=>{if(!map)return;const a=S.pts.map(p=>[p.lat,p.lon]);if(fix)a.push([fix.lat,fix.lon]);if(a.length)map.fitBounds(a,{padding:[50,50],maxZoom:19})};
+function overlays(){if(map.getSource('ln'))return;
+ map.addSource('ln',{type:'geojson',data:lineGJ()});map.addLayer({id:'ln',type:'line',source:'ln',paint:{'line-color':'#f0b429','line-width':2,'line-dasharray':[2,2]}});
+ map.addSource('acc',{type:'geojson',data:circleGJ()});map.addLayer({id:'accf',type:'fill',source:'acc',paint:{'fill-color':'#3b82f6','fill-opacity':.15}});map.addLayer({id:'accl',type:'line',source:'acc',paint:{'line-color':'#3b82f6','line-width':1}})}
+function setBase(){if(map)map.setStyle(STY[S.base])}
+function updateMe(){if(!map||!fix)return;const ll=[fix.lon,fix.lat];
+ if(!meMk){meEl=document.createElement('div');meEl.className='me';meMk=new maplibregl.Marker({element:meEl}).setLngLat(ll).addTo(map)}else meMk.setLngLat(ll);
+ const s=map.getSource('acc');if(s)s.setData(circleGJ());
+ if(window._follow)map.easeTo({center:ll,duration:400})}
+function drawPts(){if(!map)return;ptMks.forEach(m=>m.remove());ptMks=[];
+ S.pts.forEach(p=>{const el=document.createElement('div');el.className='ptm';el.innerHTML='<i></i><span>'+esc(p.name)+'</span>';ptMks.push(new maplibregl.Marker({element:el}).setLngLat([p.lon,p.lat]).addTo(map))});
+ const s=map.getSource&&map.getSource('ln');if(s)s.setData(lineGJ())}
+$('#bLoc').onclick=function(){startGPS();window._follow=!window._follow;this.classList.toggle('on',window._follow);if(fix&&map)map.easeTo({center:[fix.lon,fix.lat],zoom:Math.max(map.getZoom(),18),duration:500})};
+$('#bFit').onclick=()=>{if(!map)return;const a=S.pts.map(p=>[p.lon,p.lat]);if(fix)a.push([fix.lon,fix.lat]);if(!a.length)return;const b=new maplibregl.LngLatBounds(a[0],a[0]);a.forEach(x=>b.extend(x));map.fitBounds(b,{padding:60,maxZoom:19,duration:500})};
 $('#bBase').onclick=()=>{S.base={osm:'sat',sat:'none',none:'osm'}[S.base];save();setBase()};
 
 /* ---------- measure ---------- */
@@ -222,7 +238,7 @@ function renderSet(){const a=D[S.lang];
  <div class="f"><label>${T('lang')}</label><div class="seg"><button data-lg="ar" class="${S.lang=='ar'?'on':''}">العربية</button><button data-lg="en" class="${S.lang=='en'?'on':''}">English</button></div></div>
  <div class="f"><label>${T('proj')}</label><input id="sP" value="${esc(S.proj)}"></div>
  <div class="two"><div class="f"><label>${T('zone')}</label><select id="sZ"><option value="">${T('auto')}</option>${[34,35,36,37].map(z=>`<option ${S.zone==z?'selected':''}>${z}</option>`).join('')}</select></div>
- <div class="f"><label>${T('basemap')}</label><select id="sB">${[['osm','Streets (CARTO / OSM)'],['sat','Satellite'],['none','—']].map(b=>`<option value="${b[0]}" ${S.base==b[0]?'selected':''}>${b[1]}</option>`).join('')}</select></div></div>
+ <div class="f"><label>${T('basemap')}</label><select id="sB">${[['osm','Streets (OpenFreeMap)'],['sat','Satellite'],['none','—']].map(b=>`<option value="${b[0]}" ${S.base==b[0]?'selected':''}>${b[1]}</option>`).join('')}</select></div></div>
  <div class="f"><label><input type="checkbox" id="sL" ${S.line?'checked':''}> ${T('line')}</label></div>
  </div></div>
  <div class="info"><div><h4>${T('acc')}</h4><table>${a.accT.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div>
@@ -239,7 +255,7 @@ function renderSet(){const a=D[S.lang];
 
 /* ---------- nav / lang ---------- */
 function tab(t){$$('.screen').forEach(s=>s.classList.toggle('on',s.id=='s-'+t));$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));S.stkOn=t=='stk';
- if(t=='map'&&map)setTimeout(()=>map.invalidateSize(),50);if(t=='stk')renderStk();if(t=='tools')buildTools();if(t=='pts')renderPts()}
+ if(t=='map'&&map)setTimeout(()=>map.resize(),50);if(t=='stk')renderStk();if(t=='tools')buildTools();if(t=='pts')renderPts()}
 $$('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 function applyLang(){const l=S.lang;document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';
  $$('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));$('#langBtn').textContent=l=='ar'?'EN':'ع';
