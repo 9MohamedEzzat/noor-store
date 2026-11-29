@@ -1,15 +1,90 @@
-var P=[["فستان صيفي","Summer Dress",850,"#e8c4a0"],["جاكيت دنيم","Denim Jacket",1200,"#5c7fb0"],["قفطان مطرز","Embroidered Kaftan",1600,"#8a5a7a"],["عباية سوداء","Black Abaya",1400,"#333"],["بنطلون واسع","Wide Pants",700,"#a89b8c"],["قميص كتان","Linen Shirt",650,"#cfd8c9"],["تنورة طويلة","Long Skirt",780,"#b56a5a"],["حجاب حرير","Silk Scarf",350,"#d8a7b1"]];
-var lang='ar',cart={},wish={};
-var T={ar:{promo:"لفترة محدودة: خصومات حتى 20% لمدة 3 أيام فقط",hero:"أناقة متكاملة",t1:"تشكيلة الموسم",best:"الأكثر مبيعاً",c:["تشكيلة الصيف","دنيم 2026","قفاطين رمضان","عبايات الحج"],add:"أضف للسلة",ct:"السلة",tl:"الإجمالي",co:"إتمام الطلب",ft:"© 2026 NOUR. جميع الحقوق محفوظة",lb:"EN"},
-en:{promo:"Limited time: up to 20% off for 3 days only",hero:"Complete elegance",t1:"Season Collection",best:"Best Sellers",c:["Summer","Denim 2026","Ramadan Kaftans","Hajj Abayas"],add:"Add to cart",ct:"Cart",tl:"Total",co:"Checkout",ft:"© 2026 NOUR. All rights reserved",lb:"AR"}};
-function $(i){return document.getElementById(i)}
-function render(){var t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang=='ar'?'rtl':'ltr';
-$('promo').textContent=t.promo;$('heroBtn').textContent=t.hero;$('t1').textContent=t.t1;$('best').textContent=t.best;
-[1,2,3,4].forEach(function(i){$('c'+i).textContent=t.c[i-1]});$('ct').textContent=t.ct;$('tl').textContent=t.tl;$('co').textContent=t.co;$('ft').textContent=t.ft;$('lb').textContent=t.lb;
-$('products').innerHTML=P.map(function(p,i){return '<div class="card"><div class="img" style="background:'+p[3]+'"><button class="heart" onclick="W('+i+')">'+(wish[i]?'♥':'♡')+'</button></div><div class="n">'+p[lang=='ar'?0:1]+'</div><div class="p">'+p[2]+' EGP</div><button onclick="A('+i+')">'+t.add+'</button></div>'}).join('');
-var s=0,n=0;$('items').innerHTML=Object.keys(cart).map(function(i){s+=P[i][2]*cart[i];n+=cart[i];return '<div class="row"><span>'+P[i][lang=='ar'?0:1]+' ×'+cart[i]+'</span><span>'+P[i][2]*cart[i]+'</span></div>'}).join('');
-$('total').textContent=s;$('cc').textContent=n;$('wc').textContent=Object.keys(wish).length}
-function A(i){cart[i]=(cart[i]||0)+1;render();$('cart').classList.add('open')}
-function W(i){if(wish[i])delete wish[i];else wish[i]=1;render()}
-function toggleLang(){lang=lang=='ar'?'en':'ar';render()}
-render();
+var I={abaya:'1580650993079-7892f3e470ac',lj:'1674466917706-3a5500f63bc5',dunk2:'1616258374372-6801d31bdbed',over:'1573496371496-9971e371e4de',over2:'1622632095500-e7f3afe297a6',tee:'1675621753795-8f5490c72c88',trench:'1675685828034-be58f6f986c8',trench2:'1765100577037-dd0fa6f6c476',varsity:'1771310961652-1af9711686ec',shoe2:'1568640422035-0e2a9219d2a5',cap:'1696451203090-638d94b830d4',stripe:'1746791006262-19ece9227258',sweat:'1707120275133-4b78867d9a75',dunk:'1628429489324-3b8ab26f3853',flat:'1739169585918-84f6fba6c6f7',skirt:'1620196639702-311ce41b2be9'};
+function U(k,w){return 'https://images.unsplash.com/photo-'+I[k]+'?auto=format&fit=crop&q=80&w='+(w||800)}
+var D={
+ar:{promo:['شحن مجاني للطلبات فوق 1500 جنيه','خصم حتى 20% لفترة محدودة','إرجاع مجاني خلال 14 يوم','تشكيلة الشتاء 2026 وصلت'],
+nav:['جديد','نسائي','رجالي','أحذية','تخفيضات'],ey:'تشكيلة الشتاء 2026',h:'أناقة بلا حدود',b1:'تسوق الآن',b2:'اكتشف الأقسام',
+strip:['شحن لكل المحافظات','دفع عند الاستلام','إرجاع مجاني','جودة مضمونة'],catT:'تسوق حسب القسم',
+cats:['معاطف','جاكيتات','أحذية','عبايات'],shopT:'الأكثر مبيعاً',fl:['الكل','نسائي','رجالي','أحذية'],
+sEy:'مجموعة محدودة',sT:'معاطف الموسم بتصميم خالد',sP:'خامات ثقيلة، قصّات نظيفة، ألوان هادئة. قطع تلبسها سنين.',sB:'اكتشف المجموعة',
+perks:[['شحن سريع','2 - 4 أيام عمل'],['إرجاع سهل','خلال 14 يوم'],['دفع آمن','كارت أو كاش'],['دعم 24/7','واتساب']],
+nT:'انضم لقائمتنا',nP:'خصم 10% على أول طلب',nI:'بريدك الإلكتروني',nB:'اشترك',
+cart:'السلة',tot:'الإجمالي',chk:'إتمام الطلب',empty:'السلة فاضية',add:'أضف للسلة',rm:'حذف',size:'المقاس',added:'اتضاف للسلة',cur:'ج.م',
+foot:[['تسوق',['جديد','نسائي','رجالي','أحذية','تخفيضات']],['خدمة العملاء',['تواصل معنا','الشحن','الإرجاع','دليل المقاسات']],['عن نور',['قصتنا','وظائف','الاستدامة']]],
+copy:'© 2026 NOUR. جميع الحقوق محفوظة',tags:{new:'جديد',sale:'تخفيض'},mega:{w:'نسائي',m:'رجالي',s:'أحذية',x:'الأكثر طلباً'},
+mc:[['ملابس',['معاطف','جاكيتات','فساتين','عبايات']],['ملابس داخلية وبيت',['قمصان','تيشيرتات','بناطيل']],['إكسسوارات',['أحزمة','حقائب','أوشحة']],['مميز',['وصل حديثاً','الأكثر مبيعاً','تخفيضات']]]},
+en:{promo:['Free shipping over EGP 1500','Up to 20% off, limited time','Free returns within 14 days','Winter 2026 has landed'],
+nav:['New','Women','Men','Shoes','Sale'],ey:'Winter Collection 2026',h:'Dress without limits',b1:'Shop now',b2:'Explore categories',
+strip:['Nationwide delivery','Cash on delivery','Free returns','Quality guaranteed'],catT:'Shop by category',
+cats:['Coats','Jackets','Shoes','Abayas'],shopT:'Best Sellers',fl:['All','Women','Men','Shoes'],
+sEy:'Limited edition',sT:'The season\'s coats, cut to last',sP:'Heavy fabrics, clean cuts, quiet colours. Pieces you wear for years.',sB:'Discover the edit',
+perks:[['Fast delivery','2 - 4 working days'],['Easy returns','Within 14 days'],['Secure payment','Card or cash'],['Support 24/7','WhatsApp']],
+nT:'Join our list',nP:'10% off your first order',nI:'Your email',nB:'Subscribe',
+cart:'Cart',tot:'Total',chk:'Checkout',empty:'Your cart is empty',add:'Add to cart',rm:'Remove',size:'Size',added:'Added to cart',cur:'EGP',
+foot:[['Shop',['New','Women','Men','Shoes','Sale']],['Customer care',['Contact us','Shipping','Returns','Size guide']],['About NOUR',['Our story','Careers','Sustainability']]],
+copy:'© 2026 NOUR. All rights reserved',tags:{new:'New',sale:'Sale'},mega:{w:'Women',m:'Men',s:'Shoes',x:'Trending'},
+mc:[['Clothing',['Coats','Jackets','Dresses','Abayas']],['Essentials',['Shirts','T-shirts','Trousers']],['Accessories',['Belts','Bags','Scarves']],['Featured',['New in','Best sellers','Sale']]]}};
+var P=[
+{n:['معطف ترنش','Trench coat'],c:'w',cn:['نسائي','Women'],p:2450,o:0,t:'new',a:'trench',b:'trench2',col:['#c8b79a','#222','#6b705c'],sz:['S','M','L']},
+{n:['جاكيت جلد أسود','Black leather jacket'],c:'w',cn:['نسائي','Women'],p:3200,o:3900,t:'sale',a:'lj',b:'cap',col:['#111','#4a3228'],sz:['S','M','L','XL']},
+{n:['أوفرشيرت بني','Brown overshirt'],c:'w',cn:['نسائي','Women'],p:1450,o:0,t:'',a:'over',b:'over2',col:['#8b5e3c','#c8b79a'],sz:['S','M','L']},
+{n:['تيشيرت أسود أوفرسايز','Oversized black tee'],c:'m',cn:['رجالي','Men'],p:690,o:0,t:'new',a:'tee',b:'stripe',col:['#111','#fff','#555'],sz:['M','L','XL']},
+{n:['جاكيت فارسيتي','Varsity jacket'],c:'m',cn:['رجالي','Men'],p:2900,o:3400,t:'sale',a:'varsity',b:'sweat',col:['#1a1a1a','#3b2a20'],sz:['M','L','XL']},
+{n:['سويت شيرت مطبوع','Printed sweatshirt'],c:'m',cn:['رجالي','Men'],p:1190,o:0,t:'',a:'sweat',b:'varsity',col:['#111','#e8e4dc'],sz:['M','L','XL']},
+{n:['حذاء هاي توب','High-top sneaker'],c:'s',cn:['أحذية','Shoes'],p:2750,o:0,t:'new',a:'dunk',b:'shoe2',col:['#b9b5d6','#fff','#111'],sz:['40','41','42','43']},
+{n:['عباية سوداء','Black abaya'],c:'w',cn:['نسائي','Women'],p:1950,o:0,t:'',a:'abaya',b:'abaya',col:['#111','#2f3b3a'],sz:['S','M','L']}];
+var lang='ar',filter='all',cart=[],wish={},sel={};
+function $(i){return document.getElementById(i)}function T(){return D[lang]}
+function price(n){return n.toLocaleString(lang=='ar'?'ar-EG':'en-US')+' '+T().cur}
+function st(){try{lang=localStorage.getItem('nour_lang')||'ar'}catch(e){}}
+function build(){var t=T(),h=document.documentElement;h.lang=lang;h.dir=lang=='ar'?'rtl':'ltr';document.title='NOUR';
+ var pr=t.promo.concat(t.promo).map(function(x){return '<span>'+x+'</span>'}).join('');$('promo').innerHTML=pr;
+ $('nav').innerHTML=t.nav.map(function(x,i){return '<a href="#shop" data-m="'+i+'">'+x+'</a>'}).join('');
+ $('mobMenu').innerHTML=t.nav.map(function(x){return '<a href="#shop">'+x+'</a>'}).join('');
+ $('lang').textContent=lang=='ar'?'EN':'عربي';
+ $('hEy').textContent=t.ey;$('hT').textContent=t.h;$('hB1').textContent=t.b1;$('hB2').textContent=t.b2;$('heroImg').style.backgroundImage='url('+U('trench',1800)+')';
+ $('strip').innerHTML=t.strip.map(function(x){return '<span>'+x+'</span>'}).join('');
+ $('catT').textContent=t.catT;var ck=['trench2','lj','dunk','abaya'];
+ $('catGrid').innerHTML=t.cats.map(function(c,i){return '<a class="cat" href="#shop"><div class="bg" style="background-image:url('+U(ck[i],700)+')"></div><span>'+c+'</span><em>'+t.b1+'</em></a>'}).join('');
+ $('shopT').textContent=t.shopT;var fk=['all','w','m','s'];
+ $('filters').innerHTML=t.fl.map(function(f,i){return '<button class="'+(filter==fk[i]?'on':'')+'" data-f="'+fk[i]+'">'+f+'</button>'}).join('');
+ grid();
+ $('sEy').textContent=t.sEy;$('sT').textContent=t.sT;$('sP').textContent=t.sP;$('sB').textContent=t.sB;$('splitImg').style.backgroundImage='url('+U('trench2',1200)+')';
+ $('perks').innerHTML=t.perks.map(function(p){return '<div><b>'+p[0]+'</b><span>'+p[1]+'</span></div>'}).join('');
+ $('nT').textContent=t.nT;$('nP').textContent=t.nP;$('nI').placeholder=t.nI;$('nB').textContent=t.nB;
+ $('ftr').innerHTML='<div class="ftr-in"><div class="brand">NOUR</div>'+t.foot.map(function(f){return '<div><h5>'+f[0]+'</h5><ul>'+f[1].map(function(x){return '<li><a href="#">'+x+'</a></li>'}).join('')+'</ul></div>'}).join('')+'</div><div class="ftr-b"><span>'+t.copy+'</span><span>Instagram · TikTok · WhatsApp</span></div>';
+ $('cartT').textContent=t.cart;$('totL').textContent=t.tot;$('chk').textContent=t.chk;
+ mega();renderCart();wc()}
+function mega(){var t=T(),keys=['x','w','m','s','x'],imgs=['trench','trench2','varsity','dunk','lj'];
+ $('mega').innerHTML='<div class="mega-in" id="megaIn"></div>';$('mega').dataset.i=-1}
+function showMega(i){var t=T(),imgs=['trench','trench2','varsity','dunk','lj'],lab=[t.nav[0],t.mega.w,t.mega.m,t.mega.s,t.nav[4]];
+ $('megaIn').innerHTML=t.mc.map(function(c){return '<div><h4>'+c[0]+'</h4><ul>'+c[1].map(function(x){return '<li><a href="#shop">'+x+'</a></li>'}).join('')+'</ul></div>'}).join('')+'<a class="mega-img" href="#shop" style="background-image:url('+U(imgs[i],600)+')"><span>'+lab[i]+'</span></a>';
+ $('mega').classList.add('show');document.querySelectorAll('.nav a').forEach(function(a,j){a.classList.toggle('on',j==i)})}
+function hideMega(){$('mega').classList.remove('show');document.querySelectorAll('.nav a').forEach(function(a){a.classList.remove('on')})}
+function grid(){var t=T();var l=P.filter(function(p){return filter=='all'||p.c==filter});
+ $('grid').innerHTML=l.map(function(p){var i=P.indexOf(p),s=sel[i]||{c:0};
+ return '<article class="card" data-i="'+i+'"><div class="pimg">'+(p.t?'<span class="tag '+p.t+'">'+t.tags[p.t]+'</span>':'')+
+ '<button class="heart '+(wish[i]?'on':'')+'" data-h="'+i+'"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6c-2.3 4.4-9.3 9-9.3 9z"/></svg></button>'+
+ '<img loading="lazy" alt="" src="'+U(p.a,640)+'">'+(p.b!=p.a?'<img loading="lazy" alt="" src="'+U(p.b,640)+'">':'')+
+ '<div class="quick">'+p.sz.map(function(z){return '<button data-add="'+i+'" data-z="'+z+'">'+z+'</button>'}).join('')+'</div></div>'+
+ '<div class="pinfo"><div class="pname">'+p.n[lang=='ar'?0:1]+'</div><div class="pcat">'+p.cn[lang=='ar'?0:1]+'</div>'+
+ '<div class="price">'+price(p.p)+(p.o?'<s>'+price(p.o)+'</s><span class="off">-'+Math.round((1-p.p/p.o)*100)+'%</span>':'')+'</div>'+
+ '<div class="sw">'+p.col.map(function(c,j){return '<button style="background:'+c+'" class="'+(j==s.c?'on':'')+'" data-c="'+i+'" data-j="'+j+'"></button>'}).join('')+'</div></div></article>'}).join('');
+ reveal()}
+function reveal(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});document.querySelectorAll('.card:not(.in)').forEach(function(c,k){c.style.transitionDelay=(k%4*80)+'ms';io.observe(c)})}
+function wc(){var n=Object.keys(wish).length;$('wc').textContent=n||'';var c=cart.reduce(function(a,x){return a+x.q},0);$('cc').textContent=c||''}
+function renderCart(){var t=T(),s=0;$('cartB').innerHTML=cart.length?cart.map(function(x,k){var p=P[x.i];s+=p.p*x.q;return '<div class="ci"><img src="'+U(p.a,200)+'" alt=""><div><b>'+p.n[lang=='ar'?0:1]+'</b><small>'+t.size+': '+x.z+' · x'+x.q+'</small><button class="rm" data-rm="'+k+'">'+t.rm+'</button></div><b>'+price(p.p*x.q)+'</b></div>'}).join(''):'<div class="empty">'+t.empty+'</div>';$('tot').textContent=price(s)}
+function toast(m){var e=$('toast');e.textContent=m;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},1800)}
+function openCart(o){$('cart').classList.toggle('open',o);$('ov').classList.toggle('show',o)}
+document.addEventListener('click',function(e){var b=e.target.closest('button,a');if(!b)return;
+ if(b.dataset.f){filter=b.dataset.f;build();return}
+ if(b.dataset.h!==undefined){var i=b.dataset.h;if(wish[i])delete wish[i];else wish[i]=1;b.classList.toggle('on');wc();return}
+ if(b.dataset.c!==undefined){sel[b.dataset.c]={c:+b.dataset.j};b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');return}
+ if(b.dataset.add!==undefined){var i=+b.dataset.add,z=b.dataset.z,f=cart.find(function(x){return x.i==i&&x.z==z});if(f)f.q++;else cart.push({i:i,z:z,q:1});wc();renderCart();toast(T().added);return}
+ if(b.dataset.rm!==undefined){cart.splice(+b.dataset.rm,1);wc();renderCart();return}
+ if(b.id=='cartBtn'){openCart(true)}if(b.id=='cartX'){openCart(false)}
+ if(b.id=='lang'){lang=lang=='ar'?'en':'ar';try{localStorage.setItem('nour_lang',lang)}catch(x){}build()}
+ if(b.id=='burger'){$('mobMenu').classList.toggle('open')}
+ if(b.closest&&b.closest('#mobMenu')){$('mobMenu').classList.remove('open')}});
+$('ov').addEventListener('click',function(){openCart(false)});
+document.addEventListener('mouseover',function(e){var a=e.target.closest('.nav a');if(a){showMega(+a.dataset.m)}else if(!e.target.closest('#mega')){hideMega()}});
+st();build();
