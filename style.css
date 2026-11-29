@@ -99,3 +99,4 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
  .perks{grid-template-columns:repeat(4,1fr)}.ftr-in{grid-template-columns:1.4fr repeat(3,1fr)}.ftr .brand{grid-column:auto}
  .hdr-in{padding:0 40px}.hero-txt{padding:0 40px 72px}.sec{padding:96px 40px 0}
 }
+@media(min-width:900px){.hero-img{background-position:center 22%}.hero-txt{padding-bottom:56px}}
