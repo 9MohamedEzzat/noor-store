@@ -81,3 +81,4 @@ table.lv th:first-child,table.lv td:first-child{text-align:start}
 .seg{display:flex;border:1px solid var(--bd);border-radius:4px;overflow:hidden}.seg button{flex:1;background:none;border:0;padding:9px}.seg .on{background:var(--ac);color:#fff}
 .pt-lbl{background:rgba(20,23,26,.85);border:1px solid #3a424b;color:#e6e9ed;border-radius:3px;font:600 11px var(--mono);padding:1px 4px;white-space:nowrap}
 .leaflet-tooltip.pt-lbl:before{display:none}
+input[type=checkbox]{width:18px!important;min-height:0!important;margin-inline-end:8px;vertical-align:middle;accent-color:var(--ac)}
