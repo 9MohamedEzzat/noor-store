@@ -148,3 +148,6 @@ html[dir=rtl] .pd-gal{direction:rtl}
 .cat em{border-radius:999px}
 .pd-back{border-bottom:0;padding-bottom:0}
 .cat em{background:#fff;color:#111;padding:9px 16px;border:0;font-weight:600;letter-spacing:0;font-size:13px;display:inline-flex;align-items:center;gap:6px}.cat em::after{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:var(--ar) center/contain no-repeat;mask:var(--ar) center/contain no-repeat}[dir=rtl] .cat em::after{transform:scaleX(-1)}
+
+.cat em{inset-inline-end:auto;bottom:auto;top:50%;left:50%;white-space:nowrap;opacity:0;pointer-events:none;transform:translate(-50%,-35%);transition:opacity .3s ease,transform .3s ease}
+.cat:hover em,.cat:focus-visible em,.cat:active em{opacity:1;transform:translate(-50%,-50%)}
