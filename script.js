@@ -32,7 +32,7 @@ var P=[
 {n:['سويت شيرت مطبوع','Printed sweatshirt'],c:'m',cn:['رجالي','Men'],p:1190,o:0,t:'',a:'sweat',b:'varsity',col:['#111','#e8e4dc'],sz:['M','L','XL']},
 {n:['حذاء هاي توب','High-top sneaker'],c:'s',cn:['أحذية','Shoes'],p:2750,o:0,t:'new',a:'dunk',b:'shoe2',col:['#b9b5d6','#fff','#111'],sz:['40','41','42','43']},
 {n:['عباية سوداء','Black abaya'],c:'w',cn:['نسائي','Women'],p:1950,o:0,t:'',a:'abaya',b:'abaya',col:['#111','#2f3b3a'],sz:['S','M','L']}];
-var lang='ar',filter='all',cart=[],wish={},sel={};
+var SO=['<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>','<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>','<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>'];var lang='ar',filter='all',cart=[],wish={},sel={};
 function $(i){return document.getElementById(i)}function T(){return D[lang]}
 function price(n){return n.toLocaleString(lang=='ar'?'ar-EG':'en-US')+' '+T().cur}
 function st(){try{lang=localStorage.getItem('nour_lang')||'ar'}catch(e){}}
@@ -42,16 +42,16 @@ function build(){var t=T(),h=document.documentElement;h.lang=lang;h.dir=lang=='a
  $('mobMenu').innerHTML=t.nav.map(function(x){return '<a href="#shop">'+x+'</a>'}).join('');
  $('lang').textContent=lang=='ar'?'EN':'عربي';
  $('hEy').textContent=t.ey;$('hT').textContent=t.h;$('hB1').textContent=t.b1;$('hB2').textContent=t.b2;$('heroImg').style.backgroundImage='url('+U('trench',1800)+')';
- $('strip').innerHTML=t.strip.map(function(x){return '<span>'+x+'</span>'}).join('');
+ var SI=['<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>','<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>','<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>','<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>','<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>'];$('strip').innerHTML=t.strip.map(function(x,i){return '<span>'+SI[i]+x+'</span>'}).join('');
  $('catT').textContent=t.catT;var ck=['trench2','lj','dunk','abaya'];
  $('catGrid').innerHTML=t.cats.map(function(c,i){return '<a class="cat" href="#shop"><div class="bg" style="background-image:url('+U(ck[i],700)+')"></div><span>'+c+'</span><em>'+t.b1+'</em></a>'}).join('');
  $('shopT').textContent=t.shopT;var fk=['all','w','m','s'];
  $('filters').innerHTML=t.fl.map(function(f,i){return '<button class="'+(filter==fk[i]?'on':'')+'" data-f="'+fk[i]+'">'+f+'</button>'}).join('');
  grid();
  $('sEy').textContent=t.sEy;$('sT').textContent=t.sT;$('sP').textContent=t.sP;$('sB').textContent=t.sB;$('splitImg').style.backgroundImage='url('+U('trench2',1200)+')';
- $('perks').innerHTML=t.perks.map(function(p){return '<div><b>'+p[0]+'</b><span>'+p[1]+'</span></div>'}).join('');
+ $('perks').innerHTML=t.perks.map(function(p,i){return '<div><i class="pi">'+SI[[0,2,3,4][i]]+'</i><b>'+p[0]+'</b><span>'+p[1]+'</span></div>'}).join('');
  $('nT').textContent=t.nT;$('nP').textContent=t.nP;$('nI').placeholder=t.nI;$('nB').textContent=t.nB;
- $('ftr').innerHTML='<div class="ftr-in"><div class="brand">NOUR</div>'+t.foot.map(function(f){return '<div><h5>'+f[0]+'</h5><ul>'+f[1].map(function(x){return '<li><a href="#">'+x+'</a></li>'}).join('')+'</ul></div>'}).join('')+'</div><div class="ftr-b"><span>'+t.copy+'</span><span>Instagram · TikTok · WhatsApp</span></div>';
+ $('ftr').innerHTML='<div class="ftr-in"><div class="brand">NOUR</div>'+t.foot.map(function(f){return '<div><h5>'+f[0]+'</h5><ul>'+f[1].map(function(x){return '<li><a href="#">'+x+'</a></li>'}).join('')+'</ul></div>'}).join('')+'</div><div class="ftr-b"><span>'+t.copy+'</span><span class="soc"><a href="#" aria-label="Instagram">'+SO[0]+'</a><a href="#" aria-label="TikTok">'+SO[1]+'</a><a href="#" aria-label="WhatsApp">'+SO[2]+'</a></span></div>';
  $('cartT').textContent=t.cart;$('totL').textContent=t.tot;$('chk').textContent=t.chk;
  mega();renderCart();wc()}
 function mega(){var t=T(),keys=['x','w','m','s','x'],imgs=['trench','trench2','varsity','dunk','lj'];
@@ -63,7 +63,7 @@ function hideMega(){$('mega').classList.remove('show');document.querySelectorAll
 function grid(){var t=T();var l=P.filter(function(p){return filter=='all'||p.c==filter});
  $('grid').innerHTML=l.map(function(p){var i=P.indexOf(p),s=sel[i]||{c:0};
  return '<article class="card" data-i="'+i+'"><div class="pimg">'+(p.t?'<span class="tag '+p.t+'">'+t.tags[p.t]+'</span>':'')+
- '<button class="heart '+(wish[i]?'on':'')+'" data-h="'+i+'"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 6c-2.3 4.4-9.3 9-9.3 9z"/></svg></button>'+
+ '<button class="heart '+(wish[i]?'on':'')+'" data-h="'+i+'"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>'+
  '<img loading="lazy" alt="" src="'+U(p.a,640)+'">'+(p.b!=p.a?'<img loading="lazy" alt="" src="'+U(p.b,640)+'">':'')+
  '<div class="quick">'+p.sz.map(function(z){return '<button data-add="'+i+'" data-z="'+z+'">'+z+'</button>'}).join('')+'</div></div>'+
  '<div class="pinfo"><div class="pname">'+p.n[lang=='ar'?0:1]+'</div><div class="pcat">'+p.cn[lang=='ar'?0:1]+'</div>'+
@@ -101,7 +101,7 @@ function route(){var m=location.hash.match(/^#\/p\/(\d+)/);var b=document.body;
  if(m&&P[+m[1]]){var i=+m[1];if(i!=pcur){pcur=i;pz=null;pc=(sel[i]||{c:0}).c;pg=0}b.classList.add('pdpmode');pdp();if(!window._pk){window.scrollTo(0,0)}window._pk=1;document.title=P[i].n[lang=='ar'?0:1]+' · NOUR'}
  else{b.classList.remove('pdpmode');pcur=-1;window._pk=0;document.title='NOUR';if(location.hash=='#shop'||location.hash=='#cats'){var e=$(location.hash.slice(1));if(e)setTimeout(function(){e.scrollIntoView()},30)}}}
 function pdp(){var t=T(),L=lang=='ar'?0:1,p=P[pcur],d=dsOf(p),g=G[pcur],en=L;
- var tx=L?{back:'← Back to shop',col:'Color',size:'Size',pick:'Select a size',desc:'Description',det:'Details',rel:'You may also like',zoom:'Hover or tap to zoom',inc:'Free shipping over EGP 1500 · Free returns within 14 days',sku:'Item code'}:{back:'→ الرجوع للمتجر',col:'اللون',size:'المقاس',pick:'اختار المقاس',desc:'الوصف',det:'التفاصيل',rel:'ممكن يعجبك كمان',zoom:'مرر أو اضغط للتكبير',inc:'شحن مجاني فوق 1500 جنيه · إرجاع مجاني خلال 14 يوم',sku:'كود المنتج'};
+ var tx=L?{back:'Back to shop',col:'Color',size:'Size',pick:'Select a size',desc:'Description',det:'Details',rel:'You may also like',zoom:'Hover or tap to zoom',inc:'Free shipping over EGP 1500 · Free returns within 14 days',sku:'Item code'}:{back:'الرجوع للمتجر',col:'اللون',size:'المقاس',pick:'اختار المقاس',desc:'الوصف',det:'التفاصيل',rel:'ممكن يعجبك كمان',zoom:'مرر أو اضغط للتكبير',inc:'شحن مجاني فوق 1500 جنيه · إرجاع مجاني خلال 14 يوم',sku:'كود المنتج'};
  var rel=P.map(function(x,k){return k}).filter(function(k){return k!=pcur}).sort(function(a,b){return (P[b].c==p.c)-(P[a].c==p.c)}).slice(0,4);
  $('pdp').innerHTML='<div class="pd-wrap"><a class="pd-back" href="#shop">'+tx.back+'</a><div class="pd">'+
  '<div class="pd-gal"><div class="pd-thumbs">'+g.map(function(k,j){return '<button class="'+(j==pg?'on':'')+'" data-pg="'+j+'"><img alt="" src="'+U(k,160)+'"></button>'}).join('')+'</div>'+
@@ -109,7 +109,7 @@ function pdp(){var t=T(),L=lang=='ar'?0:1,p=P[pcur],d=dsOf(p),g=G[pcur],en=L;
  '<div class="pd-info"><p class="pcat">'+p.cn[L]+'</p><h1>'+p.n[L]+'</h1><div class="price big">'+price(p.p)+(p.o?'<s>'+price(p.o)+'</s><span class="off">-'+Math.round((1-p.p/p.o)*100)+'%</span>':'')+'</div>'+
  '<div class="pd-l">'+tx.col+': <b>'+(CN[p.col[pc]]||['',''])[L]+'</b></div><div class="sw lg">'+p.col.map(function(c,j){return '<button style="background:'+c+'" class="'+(j==pc?'on':'')+'" data-pc="'+j+'" aria-label="color"></button>'}).join('')+'</div>'+
  '<div class="pd-l">'+tx.size+(pz?': <b>'+pz+'</b>':'')+'</div><div class="sizes" id="pdSizes">'+p.sz.map(function(z){return '<button class="'+(z==pz?'on':'')+'" data-pz="'+z+'">'+z+'</button>'}).join('')+'</div>'+
- '<button class="btn dark full" id="pdAdd">'+t.add+'</button><div class="pd-note">'+tx.inc+'</div>'+
+ '<button class="btn dark full add" id="pdAdd">'+t.add+'</button><div class="pd-note">'+tx.inc+'</div>'+
  '<div class="pd-sec"><h3>'+tx.desc+'</h3><p>'+d.a[L]+'</p></div>'+
  '<div class="pd-sec"><h3>'+tx.det+'</h3><dl>'+d.f.map(function(r){return '<div><dt>'+r[L]+'</dt><dd>'+r[2+L]+'</dd></div>'}).join('')+'<div><dt>'+tx.sku+'</dt><dd>NR-'+(1000+pcur*7)+'</dd></div></dl></div></div></div>'+
  '<h2 class="pd-rt">'+tx.rel+'</h2><div class="grid pd-rel">'+rel.map(function(k){var q=P[k];return '<article class="card in" data-i="'+k+'"><div class="pimg"><img alt="" src="'+U(q.a,640)+'">'+(q.b!=q.a?'<img alt="" src="'+U(q.b,640)+'">':'')+'</div><div class="pinfo"><div class="pname">'+q.n[L]+'</div><div class="pcat">'+q.cn[L]+'</div><div class="price">'+price(q.p)+'</div></div></article>'}).join('')+'</div></div>'}
