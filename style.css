@@ -151,3 +151,8 @@ html[dir=rtl] .pd-gal{direction:rtl}
 
 .cat em{inset-inline-end:auto;bottom:auto;top:50%;left:50%;white-space:nowrap;opacity:0;pointer-events:none;transform:translate(-50%,-35%);transition:opacity .3s ease,transform .3s ease}
 .cat:hover em,.cat:focus-visible em,.cat:active em{opacity:1;transform:translate(-50%,-50%)}
+
+/* touch fix */
+.cat em{opacity:0 !important;pointer-events:none !important}
+.cat:active em{opacity:0 !important}
+@media (hover:hover) and (pointer:fine){.cat:hover em,.cat:focus-visible em{opacity:1 !important;transform:translate(-50%,-50%)}}
